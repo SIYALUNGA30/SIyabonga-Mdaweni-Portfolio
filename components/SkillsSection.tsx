@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/Card";
 import { Progress } from "./ui/Progress";
-import { ChevronDown, ChevronUp, ExternalLink, Shield, Terminal, Sparkles, FileText, CheckCircle } from "./icons/LucideIcons";
+import { ChevronDown, ChevronUp, ExternalLink, Shield, Terminal, FileText, CheckCircle } from "./icons/LucideIcons";
 import { Button } from "./ui/Button";
 
 export function SkillsSection() {
@@ -44,15 +44,7 @@ export function SkillsSection() {
         { name: "Data Confidentiality & Information Systems Indexing", level: 95, description: "Meticulous verification of identity data and archival integrity" },
         { name: "Requirements Gathering & Elicitation", level: 85, description: "Translating stakeholder business needs into functional technical specifications" },
         { name: "S.W.O.T & Operational Gap Analysis", level: 88, description: "Assessing organizational strengths, vulnerabilities, and technology gaps" },
-        { name: "Process Modeling & Workflow Design", level: 84, description: "Documenting automated service desk workflows and security controls" }
-      ]
-    },
-    {
-      title: "4. Applied AI & Automation",
-      skills: [
-        { name: "Python Scripting", level: 88, description: "Automating security checks, data manipulation, and API pipelines" },
-        { name: "Prompt Engineering & Evaluation", level: 92, description: "Developing diagnostic workflows and AI service desk integrations" },
-        { name: "Algorithmic Bias Auditing", level: 85, description: "Evaluating machine learning models for ethical equity and demographic fairness" }
+        { name: "Process Modeling & Workflow Design", level: 84, description: "Documenting service desk workflows and security controls" }
       ]
     }
   ];
@@ -70,7 +62,7 @@ export function SkillsSection() {
       issuer: "TryHackMe",
       date: "Completed 27 October 2026",
       badge: "Completed",
-      url: "https://tryhackme.com"
+      url: "https://tryhackme.com/p/lungasiyabonga32?utm_campaign=social_share&utm_medium=social&utm_content=profile&cardVersion=58d6f121606c&utm_source=copy&share_date=2026-12-16&sharerId=6a10796fa1c7b0612824ad82"
     },
     {
       name: "Google Cybersecurity Professional Certificate",
@@ -130,15 +122,14 @@ export function SkillsSection() {
         </div>
         
         {/* Core Skill Categories Grid */}
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
+        <div className={`grid gap-6 mb-8 ${showAllSkills ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
           {displayedSkills.map((category, index) => (
-            <Card key={index} className="bg-white border border-slate-200/90 rounded-xl shadow-2xs card-hover-lift hover:border-teal-400">
+            <Card key={index} className="bg-white border border-slate-200/90 rounded-xl shadow-2xs hover:border-slate-300 transition-colors">
               <CardHeader className="p-4 md:p-5 pb-3 border-b border-slate-100 bg-slate-50/60">
                 <CardTitle className="text-sm md:text-base font-bold text-navy-900 flex items-center gap-2">
                   {index === 0 && <Shield className="w-4 h-4 text-teal-600" />}
                   {index === 1 && <Terminal className="w-4 h-4 text-teal-600" />}
                   {index === 2 && <FileText className="w-4 h-4 text-teal-600" />}
-                  {index === 3 && <Sparkles className="w-4 h-4 text-teal-600" />}
                   <span>{category.title}</span>
                 </CardTitle>
               </CardHeader>
@@ -181,7 +172,7 @@ export function SkillsSection() {
               </>
             ) : (
               <>
-                View All {skillCategories.length} Disciplines (Including Business Systems &amp; AI)
+                View All {skillCategories.length} Disciplines (Including Business Systems)
                 <ChevronDown className="w-3.5 h-3.5 text-teal-600" />
               </>
             )}

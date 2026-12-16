@@ -50,6 +50,12 @@ export function ContactSection() {
       label: "LinkedIn Profile",
       value: "linkedin.com/in/siyabonga-mdaweni-25a0b71ab",
       href: "https://linkedin.com/in/siyabonga-mdaweni-25a0b71ab"
+    },
+    {
+      icon: Shield,
+      label: "TryHackMe Profile",
+      value: "tryhackme.com/p/lungasiyabonga32",
+      href: "https://tryhackme.com/p/lungasiyabonga32?utm_campaign=social_share&utm_medium=social&utm_content=profile&cardVersion=58d6f121606c&utm_source=copy&share_date=2026-12-16&sharerId=6a10796fa1c7b0612824ad82"
     }
   ];
 
@@ -121,7 +127,7 @@ export function ContactSection() {
             Contact &amp; Engagement
           </h2>
           <p className="text-slate-600 max-w-2xl mx-auto text-sm leading-relaxed">
-            I am available for employment opportunities, technical assessments, and professional discussions across Cybersecurity, IT Support, and applied AI.
+            I am available for employment opportunities, technical assessments, and professional discussions across Cybersecurity, Incident Response, and IT Support.
           </p>
         </div>
         
@@ -258,7 +264,7 @@ export function ContactSection() {
                     {isSubmitting ? (
                       <span className="inline-flex items-center gap-2">
                         <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                        Transmitting Message...
+                        Sending Message...
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-2">
@@ -275,24 +281,18 @@ export function ContactSection() {
         
         {/* Current Status Card */}
         <Card className="bg-white border border-slate-200 rounded-xl shadow-xs">
-          <CardContent className="p-6 md:p-8 text-center max-w-2xl mx-auto space-y-3">
-            <h3 className="text-base font-bold text-navy-900">Current Employment Status</h3>
-            <div className="flex justify-center">
-              <span className="inline-flex items-center gap-1.5 bg-teal-50 text-teal-800 border border-teal-200/80 px-3 py-1 rounded-full text-xs font-semibold">
-                <CheckCircle className="w-3.5 h-3.5 text-teal-600" />
-                Available for Immediate Placement
-              </span>
-            </div>
-            <p className="text-xs md:text-sm text-slate-600 leading-relaxed">
-              Actively seeking full-time positions in IT Support, Aspiring AI/ML Engineering, Business Analyst, or Cybersecurity roles starting immediately.
+          <CardContent className="p-6 md:p-8 text-center max-w-2xl mx-auto space-y-2.5">
+            <h3 className="text-base font-bold text-navy-900">Availability</h3>
+            <p className="text-xs font-semibold text-teal-700 inline-flex items-center justify-center gap-1.5">
+              <CheckCircle className="w-3.5 h-3.5 text-teal-700" />
+              Available for Full-Time Opportunities
             </p>
-            <div className="flex flex-wrap justify-center gap-1.5 pt-2">
-              {["Full-time", "Hybrid", "On-site", "Remote", "Contract"].map((term, i) => (
-                <span key={i} className="text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-0.5 rounded">
-                  {term}
-                </span>
-              ))}
-            </div>
+            <p className="text-xs md:text-sm text-slate-600 leading-relaxed">
+              Actively seeking roles in Cybersecurity Operations, Security Analysis, IT Support, or Systems Administration.
+            </p>
+            <p className="text-xs text-slate-500 pt-1">
+              Full-time · Hybrid · On-site · Remote · Contract
+            </p>
           </CardContent>
         </Card>
 

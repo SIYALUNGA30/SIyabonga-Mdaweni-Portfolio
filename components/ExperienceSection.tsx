@@ -1,52 +1,60 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/Card";
-import { Briefcase, Calendar, MapPin, CheckCircle, Shield, Terminal } from "./icons/LucideIcons";
+import { Briefcase, Calendar, MapPin, CheckCircle, Shield, Terminal, ExternalLink } from "./icons/LucideIcons";
+
+const TRYHACKME_PROFILE_URL =
+  "https://tryhackme.com/p/lungasiyabonga32?utm_campaign=social_share&utm_medium=social&utm_content=profile&cardVersion=58d6f121606c&utm_source=copy&share_date=2026-12-16&sharerId=6a10796fa1c7b0612824ad82";
 
 export function ExperienceSection() {
   const experiences = [
     {
-      title: "Cybersecurity Trainee & Lab Practitioner",
-      company: "TryHackMe & Cisco Networking Labs",
-      location: "Practical Virtual Security Labs",
-      duration: "September 2026 - 27 October 2026",
-      type: "Practical Security Training",
-      summary: "Completed TryHackMe's Cyber Security 101 learning path (September 2026 - 27 October 2026), gaining foundational knowledge of offensive and defensive cybersecurity, hands-on network scanning, packet analysis, and simulated Cisco network configurations.",
+      title: "Cybersecurity Analyst Learnership (NQF Level 5)",
+      company: "Jurumani Solutions",
+      location: "Johannesburg, Midrand",
+      duration: "01 June 2026 – Present",
+      type: "Learnership",
+      summary:
+        "Participating in a Cybersecurity Analyst learnership (NQF Level 5) at Jurumani Solutions, gaining practical exposure to cybersecurity operations, network security, threat detection, vulnerability assessment, and incident response—supported by hands-on TryHackMe Cyber Security 101 training (September – 27 October 2026) and Cisco Packet Tracer labs completed within the learnership.",
+      profileLink: {
+        label: "View TryHackMe Profile",
+        url: TRYHACKME_PROFILE_URL
+      },
       achievements: [
-        "Completed TryHackMe's Cyber Security 101 learning path, gaining foundational knowledge of offensive and defensive cybersecurity.",
-        "Practised Linux and Windows fundamentals, command-line operations, networking concepts, and security protocols.",
-        "Explored network scanning, reconnaissance, and vulnerability assessment using tools such as Nmap.",
-        "Analysed network traffic and packets using Wireshark and tcpdump.",
-        "Practised web application security and vulnerability testing using Burp Suite and Gobuster.",
-        "Explored penetration testing and exploitation fundamentals using Metasploit.",
-        "Developed knowledge of cryptography, authentication, password security, and security principles.",
-        "Gained exposure to security monitoring, log analysis, digital forensics, and incident response.",
-        "Completed practical, hands-on rooms to strengthen technical problem-solving and cybersecurity investigation skills.",
-        "Simulated enterprise network topologies, IP addressing, and routing configurations using Cisco Packet Tracer."
+        "Developing practical capability in security monitoring, threat detection, vulnerability management, log analysis, digital forensics, incident response, and risk assessment.",
+        "Completed TryHackMe's Cyber Security 101 learning path (September 2026 – 27 October 2026), strengthening offensive and defensive security investigation skills across hands-on rooms.",
+        "Configuring, securing, and simulating network environments in Cisco Packet Tracer covering IP addressing, subnetting, VLANs, routing, and network protocols.",
+        "Practising network reconnaissance, scanning, and packet/traffic analysis using Nmap, Wireshark, and tcpdump.",
+        "Testing web application security, vulnerability identification, and exploitation concepts using Burp Suite, Gobuster, SQLMap, and Metasploit.",
+        "Practising Windows and Linux administration, command-line operations, cryptography, password security (John the Ripper, Hydra), and malware triage (CyberChef, CAPA, REMnux, FlareVM).",
+        "Building awareness of information security governance, cybersecurity frameworks, compliance, and industry best practices."
       ],
       tools: [
+        "Cisco Packet Tracer",
+        "TCP/IP & VLANs",
+        "Subnetting & Routing",
         "Nmap",
         "Wireshark",
         "tcpdump",
-        "Cisco Packet Tracer",
-        "John the Ripper",
         "Metasploit",
         "Burp Suite",
-        "Hydra",
         "Gobuster",
         "SQLMap",
+        "John the Ripper",
+        "Hydra",
         "CyberChef",
         "CAPA",
-        "REMnux",
-        "FlareVM"
+        "REMnux & FlareVM",
+        "Windows & Linux"
       ]
     },
     {
       title: "Data Indexer",
       company: "Department of Home Affairs",
       location: "Silverton, Pretoria",
-      duration: "January 2024 - June 2025",
+      duration: "January 2024 – June 2025",
       type: "Contract",
-      summary: "Responsible for capturing, indexing, and safeguarding citizen records within departmental data systems while enforcing strict confidentiality and information security standards.",
+      summary:
+        "Responsible for capturing, indexing, and safeguarding citizen records within departmental data systems while enforcing strict confidentiality and information security standards.",
       achievements: [
         "Captured, indexed, and managed information accurately using organisational data systems.",
         "Verified information and maintained data accuracy, consistency, and integrity.",
@@ -66,7 +74,7 @@ export function ExperienceSection() {
   ];
 
   return (
-    <section id="experience" className="py-16 md:py-20 bg-white border-b border-slate-200">
+    <section id="experience" className="py-16 md:py-20 bg-white border-b border-slate-200 scroll-mt-14">
       <div className="w-full max-w-5xl mx-auto px-4 sm:px-6">
         
         {/* Section Header */}
@@ -75,16 +83,16 @@ export function ExperienceSection() {
             Work &amp; Practical Training
           </span>
           <h2 className="text-2xl md:text-3xl font-bold text-navy-900 tracking-tight mb-2.5">
-            Practical Experience &amp; Labs
+            Experience
           </h2>
           <p className="text-slate-600 max-w-2xl mx-auto text-sm leading-relaxed">
-            Hands-on cybersecurity laboratory practice, network analysis, and professional data indexing with strict adherence to confidentiality and the CIA triad.
+            Cybersecurity Analyst learnership experience, TryHackMe and Cisco networking labs, and enterprise data indexing under CIA triad principles.
           </p>
         </div>
 
         <div className="space-y-8">
           {experiences.map((exp, index) => (
-            <Card key={index} className="bg-white border border-slate-200/90 rounded-xl shadow-xs overflow-hidden card-hover-lift hover:border-teal-400 transition-all duration-300">
+            <Card key={index} className="bg-white border border-slate-200/90 rounded-xl shadow-xs overflow-hidden hover:border-slate-300 transition-colors">
               <CardHeader className="p-6 pb-4 border-b border-slate-100">
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                   <div className="space-y-1">
@@ -100,13 +108,13 @@ export function ExperienceSection() {
                   </div>
                   
                   <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-                    <span className="font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded">
-                      {exp.type}
-                    </span>
+                    <span className="font-semibold text-teal-700">{exp.type}</span>
+                    <span aria-hidden="true">·</span>
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5 text-slate-400" />
                       {exp.duration}
                     </span>
+                    <span aria-hidden="true">·</span>
                     <span className="flex items-center gap-1">
                       <MapPin className="w-3.5 h-3.5 text-slate-400" />
                       {exp.location}
@@ -116,13 +124,28 @@ export function ExperienceSection() {
               </CardHeader>
               
               <CardContent className="p-6 space-y-5">
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  {exp.summary}
-                </p>
+                <div className="space-y-2.5">
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    {exp.summary}
+                  </p>
+                  {exp.profileLink && (
+                    <div>
+                      <a
+                        href={exp.profileLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-navy-900 hover:underline transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>{exp.profileLink.label}</span>
+                      </a>
+                    </div>
+                  )}
+                </div>
                 
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
-                    Hands-on Competencies &amp; Responsibilities:
+                    Key Responsibilities &amp; Practical Training:
                   </h4>
                   <ul className="space-y-2">
                     {exp.achievements.map((achievement, idx) => (
@@ -135,18 +158,12 @@ export function ExperienceSection() {
                 </div>
 
                 {exp.tools && (
-                  <div className="pt-2 border-t border-slate-100">
-                    <h5 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                  <div className="pt-3 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+                    <span className="font-semibold text-navy-900 mr-1.5 inline-flex items-center gap-1">
                       <Terminal className="w-3.5 h-3.5 text-teal-600" />
-                      Tools &amp; Frameworks Practiced:
-                    </h5>
-                    <div className="flex flex-wrap gap-1.5">
-                      {exp.tools.map((tool, idx) => (
-                        <span key={idx} className="text-xs font-semibold bg-white text-navy-900 border border-slate-200 px-2.5 py-1 rounded shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-400 hover:text-teal-800 cursor-default">
-                          {tool}
-                        </span>
-                      ))}
-                    </div>
+                      Tools &amp; Skills:
+                    </span>
+                    <span>{exp.tools.join(' · ')}</span>
                   </div>
                 )}
               </CardContent>

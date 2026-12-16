@@ -14,6 +14,11 @@ export interface WorkflowStep {
   technicalDetails?: string;
 }
 
+export interface ProjectSectionBlock {
+  heading: string;
+  body: string;
+}
+
 export interface ProjectData {
   id: string;
   title: string;
@@ -25,6 +30,7 @@ export interface ProjectData {
   year: string;
   shortSummary: string;
   fullOverview: string;
+  secondaryOverview?: string;
   scope?: string;
   tools: string[];
   frameworks?: string[];
@@ -33,6 +39,14 @@ export interface ProjectData {
   imageUrl?: string;
   keyHighlights: { label: string; value: string }[];
   deliverables: string[];
+  // For SecureTech Solutions
+  engineeringBuilds?: ProjectSectionBlock[];
+  incidentAnalysis?: {
+    intro: string;
+    findings: string[];
+  };
+  responseRecovery?: string[];
+  whyItMatters?: string;
   // For AI Service Desk Agent
   workflowSteps?: WorkflowStep[];
   benefits?: string[];
@@ -52,6 +66,81 @@ export interface ProjectData {
 }
 
 export const allProjects: ProjectData[] = [
+  {
+    id: "securetech-solutions",
+    title: "SecureTech Solutions: End-to-End Cybersecurity Engineering & Incident Response",
+    category: "cybersecurity",
+    categoryLabel: "Cybersecurity & IT Support",
+    client: "Self-Directed Engineering Lab",
+    role: "Security Engineering & Incident Response",
+    badgeType: "Infrastructure Hardening, Detection & Incident Response",
+    year: "2026",
+    shortSummary: "A self-directed project simulating the full lifecycle of securing an organization and responding to a real, documented exploit (CVE-2022-30190 \"Follina\"), from hardened Windows 11 infrastructure design through isolated malware analysis to full incident recovery.",
+    fullOverview: "I built and secured a Windows 11 environment from the ground up, then simulated a real security incident involving CVE-2022-30190 (\"Follina\"), a genuine Microsoft Office vulnerability, carrying it through the complete incident response lifecycle: detection, containment, eradication, recovery, and post-incident review.",
+    secondaryOverview: "The project covers both sides of security work: the proactive engineering that prevents incidents, and the reactive discipline that handles them when prevention isn't enough.",
+    tools: [
+      "Windows security administration",
+      "PowerShell",
+      "NTFS/EFS access control",
+      "Firewall & network security",
+      "Nmap",
+      "Sysmon / Event Viewer",
+      "Malware static analysis",
+      "MITRE ATT&CK",
+      "VirusTotal",
+      "Disaster recovery testing"
+    ],
+    frameworks: [
+      "Incident Response Lifecycle",
+      "MITRE ATT&CK",
+      "Defense-in-Depth Hardening",
+      "Cryptographic Backup Verification"
+    ],
+    keyHighlights: [
+      { label: "Environment", value: "Hardened Windows 11" },
+      { label: "Exploit Analyzed", value: "CVE-2022-30190 (Follina)" },
+      { label: "Verified Recovery", value: "Under 10 mins (2-day target)" },
+      { label: "Restore Integrity", value: "Zero data loss (hash verified)" }
+    ],
+    engineeringBuilds: [
+      {
+        heading: "Secure infrastructure, from scratch",
+        body: "Role-based access control, NTFS permissions, EFS encryption, enforced password policy, endpoint protection, and a tested, working backup/restore process, including a real encryption/backup conflict I diagnosed and fixed along the way."
+      },
+      {
+        heading: "Network hardening, independently verified",
+        body: "Scanned the environment with Nmap, found an unnecessarily exposed service, and closed it with an authorized firewall rule, then proved the rule itself (not just a disabled service) was doing the blocking, by testing from a second machine over a real network connection."
+      },
+      {
+        heading: "Detection engineering",
+        body: "Deployed Sysmon and built a custom rule specifically tuned to catch the Follina attack signature, plus PowerShell logging and behavioral detection, going beyond \"install antivirus\" to actually engineer visibility into attacker behavior."
+      }
+    ],
+    incidentAnalysis: {
+      intro: "I safely analyzed a real Follina exploit sample in a fully isolated environment, never executing it, and traced its entire attack chain by hand:",
+      findings: [
+        "Found the file was disguised as an old-format Word document but was actually a modern, zip-based file",
+        "Dug into its internal XML and located the exact malicious reference, an external link spoofing Microsoft's own domain naming",
+        "Found the specific trigger element making the document fetch that content automatically, no macros, no clicks required",
+        "Cross-validated every finding against VirusTotal and mapped the full attack to MITRE ATT&CK"
+      ]
+    },
+    responseRecovery: [
+      "From there, I ran the complete incident lifecycle: containment and quarantine, a tabletop review, formal incident documentation, stakeholder communication, and a legal/regulatory impact assessment.",
+      "Then I tested recovery for real: simulated data loss, timed the restore, and verified it with cryptographic hashes, achieving full recovery in under 10 minutes with zero data loss, against a 2-day target.",
+      "The project closed with a full system hardening pass, a monitored recovery window before declaring the system safe, a wire diagram of the recovered architecture, and a post-incident review, including one metric that missed its target, which I reported honestly rather than hiding, along with the lesson it revealed about separating investigation from escalation."
+    ],
+    whyItMatters: "Most training exercises stop at \"configure the firewall\" or \"run a scan.\" This one forced me to connect prevention, detection, and response into a single coherent story, and to revise my own work against real critical feedback, correcting a misattributed finding, redesigning a flawed test methodology, and fixing an unresolved weakness rather than just claiming it was fixed.",
+    deliverables: [
+      "Hardened Windows 11 Environment (RBAC, NTFS, EFS, Password Policy)",
+      "Network Hardening Verification via Cross-Host Nmap Testing",
+      "Custom Sysmon Detection Rule & PowerShell Behavioral Logging",
+      "Isolated Static Analysis of CVE-2022-30190 (Follina) & MITRE ATT&CK Mapping",
+      "Incident Documentation, Stakeholder Comms & Legal/Regulatory Assessment",
+      "Timed & Hash-Verified Disaster Recovery Test (< 10 Minutes, Zero Data Loss)",
+      "Recovered Architecture Wire Diagram & Post-Incident Review"
+    ]
+  },
   {
     id: "masakhane-service-desk",
     title: "AI-Powered IT Service Desk Agent",

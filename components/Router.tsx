@@ -10,9 +10,9 @@ export function Router() {
       const rawHash = window.location.hash.replace(/^#\/?/, '');
       setCurrentHash(rawHash);
 
-      // If it's a section on the main page (about, skills, projects, references, contact, hero)
+      // If it's a section on the main page (about, experience, skills, projects, references, contact, hero)
       const sectionId = rawHash.split('?')[0];
-      if (['about', 'skills', 'projects', 'references', 'contact', 'hero', 'overview', 'cybersecurity-coursework', 'ai-coursework'].includes(sectionId)) {
+      if (['about', 'experience', 'skills', 'projects', 'references', 'contact', 'hero', 'overview', 'cybersecurity-coursework', 'ai-coursework'].includes(sectionId)) {
         setTimeout(() => {
           const element = document.getElementById(sectionId);
           if (element) {

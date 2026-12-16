@@ -41,30 +41,42 @@ export function Layout({ children }: LayoutProps) {
               </p>
             </div>
             
-            <div className="flex items-center gap-6 text-xs text-slate-400">
+            <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-xs text-slate-400">
               <button 
                 onClick={() => navigateToPage('about')}
-                className="hover:text-teal-400 hover:underline transition-colors"
+                className="hover:text-teal-400 hover:underline transition-colors cursor-pointer"
               >
                 About
               </button>
               <button 
+                onClick={() => navigateToPage('experience')}
+                className="hover:text-teal-400 hover:underline transition-colors cursor-pointer"
+              >
+                Experience
+              </button>
+              <button 
                 onClick={() => navigateToPage('skills')}
-                className="hover:text-teal-400 hover:underline transition-colors"
+                className="hover:text-teal-400 hover:underline transition-colors cursor-pointer"
               >
                 Skills
               </button>
               <button 
                 onClick={() => navigateToPage('projects')}
-                className="hover:text-teal-400 hover:underline transition-colors"
+                className="hover:text-teal-400 hover:underline transition-colors cursor-pointer"
               >
                 Projects
               </button>
               <button 
-                onClick={() => navigateToPage('contact')}
-                className="hover:text-teal-400 hover:underline transition-colors text-teal-400 font-medium"
+                onClick={() => navigateToPage('references')}
+                className="hover:text-teal-400 hover:underline transition-colors cursor-pointer"
               >
-                Contact
+                References
+              </button>
+              <button 
+                onClick={() => navigateToPage('contact')}
+                className="hover:text-teal-400 hover:underline transition-colors text-teal-400 font-medium cursor-pointer"
+              >
+                Get In Touch
               </button>
             </div>
           </div>

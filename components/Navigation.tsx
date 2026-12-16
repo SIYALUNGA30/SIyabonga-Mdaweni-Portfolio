@@ -8,6 +8,7 @@ export function Navigation() {
 
   const navLinks = [
     { id: 'about', label: 'About' },
+    { id: 'experience', label: 'Experience' },
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
     { id: 'references', label: 'References' },
@@ -64,7 +65,7 @@ export function Navigation() {
       }
 
       // 3. Section threshold detection
-      const sections = ['about', 'skills', 'projects', 'references', 'contact'];
+      const sections = ['about', 'experience', 'skills', 'projects', 'references', 'contact'];
       let current = 'home';
 
       for (const id of sections) {
